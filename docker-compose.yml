@@ -1,0 +1,60 @@
+services:
+  flow_sensor:
+    build: ./sensors/flow_sensor
+    container_name: flow_sensor
+    networks:
+      - iot_network
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      monitoring_service:
+        condition: service_started
+
+  pressure_sensor:
+    build: ./sensors/pressure_sensor
+    container_name: pressure_sensor
+    networks:
+      - iot_network
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      monitoring_service:
+        condition: service_started
+
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: iot_postgres
+    environment:
+      POSTGRES_DB: iot_monitoring
+      POSTGRES_USER: iot_user
+      POSTGRES_PASSWORD: iot_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./monitoring/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - iot_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iot_user -d iot_monitoring"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  monitoring_service:
+    build: ./monitoring/service
+    container_name: monitoring_service
+    ports:
+      - "5000:5000"
+    networks:
+      - iot_network
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://iot_user:iot_password@postgres_db:5432/iot_monitoring
+
+networks:
+  iot_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

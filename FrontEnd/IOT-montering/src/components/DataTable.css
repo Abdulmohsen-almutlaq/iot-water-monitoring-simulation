@@ -1,0 +1,283 @@
+.data-table {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.table-count {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f7fafc;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table-head {
+  background: #f8fafc;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table-header-cell {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #4a5568;
+  border-bottom: 2px solid #e2e8f0;
+  user-select: none;
+}
+
+.table-header-cell.sortable {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.table-header-cell.sortable:hover {
+  background: #f1f5f9;
+}
+
+.table-header-cell.active {
+  background: #e2e8f0;
+  color: #2d3748;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.header-text {
+  flex: 1;
+}
+
+.sort-icon {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.table-header-cell.sortable:hover .sort-icon {
+  opacity: 1;
+}
+
+.table-body {
+  background: white;
+}
+
+.table-row {
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background: #f8fafc;
+}
+
+.table-row:nth-child(even) {
+  background: #fafbfc;
+}
+
+.table-row:nth-child(even):hover {
+  background: #f1f5f9;
+}
+
+.table-cell {
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #4a5568;
+  vertical-align: middle;
+}
+
+.table-cell:first-child {
+  font-weight: 500;
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #a0aec0;
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+.table-pagination {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+}
+
+.pagination-btn {
+  padding: 0.5rem 1rem;
+  background: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #2c5282;
+  transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+.page-size {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .data-table {
+    border-radius: 8px;
+  }
+
+  .table-header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .table-header-cell {
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .table-cell {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .table-pagination {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pagination-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-container {
+    max-height: 300px;
+  }
+
+  .table-header h3 {
+    font-size: 1rem;
+  }
+
+  .table-count {
+    font-size: 0.7rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .table-row,
+  .table-header-cell,
+  .pagination-btn {
+    transition: none;
+  }
+
+  .pagination-btn:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .data-table {
+    border: 2px solid #000;
+  }
+
+  .table {
+    border: 1px solid #000;
+  }
+
+  .table-header-cell {
+    border-bottom: 3px solid #000;
+  }
+
+  .table-cell {
+    border-bottom: 1px solid #000;
+  }
+}
+
+/* Focus styles */
+.table-header-cell:focus {
+  outline: 2px solid #3182ce;
+  outline-offset: -2px;
+}
+
+.pagination-btn:focus {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+}
